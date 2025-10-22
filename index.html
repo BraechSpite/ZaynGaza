@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaza Obsidian Archive - Never Forgotten</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #0a0a14;
+            --secondary: #0d1b2a;
+            --accent: #3a7bd5;
+            --accent-glow: #00d2ff;
+            --text: #e0e0ff;
+            --text-dim: #8a9ba8;
+            --danger: #ff2e63;
+            --card-bg: rgba(18, 24, 38, 0.7);
+            --card-border: rgba(58, 123, 213, 0.3);
+            --nightwing-blue: #3a7bd5;
+            --nightwing-purple: #6a0dad;
+            --nightwing-glow: #00d2ff;
+            --nebula: rgba(10, 25, 41, 0.8);
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, #1b263b 100%);
+            background-attachment: fixed;
+            color: var(--text);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+            cursor: default;
+        }
+        
+        /* Cosmic Background */
+        .cosmic-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(58, 123, 213, 0.05) 0%, transparent 30%),
+                radial-gradient(circle at 80% 70%, rgba(58, 123, 213, 0.05) 0%, transparent 30%);
+            animation: cosmicPulse 25s ease-in-out infinite;
+        }
+        
+        @keyframes cosmicPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+        
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--nightwing-glow);
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float 12s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Top Bar */
+        .top-bar {
+            position: relative;
+            z-index: 10;
+            background: rgba(10, 10, 20, 0.9);
+            padding: 15px 0;
+            border-bottom: 1px solid var(--card-border);
+            backdrop-filter: blur(10px);
+        }
+        
+        .top-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .creator-tag {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            color: var(--nightwing-glow);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .action-btn {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, var(--nightwing-blue) 0%, var(--nightwing-purple) 100%);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(58, 123, 213, 0.3);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .action-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(58, 123, 213, 0.4), transparent);
+            transition: left 0.5s;
+        }
+        
+        .action-btn:hover::before {
+            left: 100%;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(58, 123, 213, 0.5);
+        }
+        
+        .action-btn.donate {
+            background: linear-gradient(135deg, #ff2e63, #ff6b6b);
+        }
+        
+        .action-btn.help {
+            background: linear-gradient(135deg, #00d2ff, #3a7bd5);
+        }
+        
+        .action-btn.contact {
+            background: linear-gradient(135deg, #6a0dad, #9a67ea);
+        }
+        
+        /* Header */
+        header {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 80px 20px 30px;
+            background: linear-gradient(180deg, rgba(10, 10, 20, 0.9) 0%, transparent 100%);
+        }
+        
+        .logo-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--nightwing-blue), var(--nightwing-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 0 20px rgba(0, 210, 255, 0.5);
+        }
+        
+        .logo::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--nightwing-blue), var(--nightwing-glow));
+            opacity: 0.2;
+            z-index: -1;
+            filter: blur(20px);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            font-weight: 300;
+            margin-bottom: 20px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Sacred Counter */
+        .sacred-counter {
+            position: relative;
+            margin: 40px auto;
+            width: 90%;
+            max-width: 1400px;
+            padding: 60px 40px;
+            background: linear-gradient(90deg, rgba(10, 15, 25, 0.85) 0%, rgba(58, 123, 213, 0.15) 100%);
+            border: 2px solid var(--card-border);
+            border-radius: 25px;
+            cursor: default;
+            transition: all 0.4s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-transform: uppercase;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 0 60px rgba(0, 210, 255, 0.15);
+            overflow: hidden;
+        }        
+        
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); }
+            50% { box-shadow: 0 15px 40px rgba(58, 123, 213, 0.4); }
+        }
+        
+        .sacred-counter::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(58, 123, 213, 0.1) 0%, transparent 70%);
+            animation: rotate 12s linear infinite;
+            pointer-events: none;
+        }
+        
+        .sacred-counter:hover {
+            transform: translateY(-8px);
+            border-color: var(--nightwing-glow);
+            box-shadow: 0 20px 60px rgba(58, 123, 213, 0.5);
+        }
+        
+        .sacred-text {
+            position: relative;
+            font-size: 1.6rem;
+            font-weight: 600;
+            line-height: 1.6;
+            z-index: 1;
+            font-family: 'Orbitron', sans-serif;
+            text-align: center;
+        }
+        
+        .sacred-years {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--nightwing-glow);
+            display: block;
+            margin: 20px 0;
+            text-shadow: 0 0 30px rgba(148, 4, 9, 0.904);
+            font-family: 'Orbitron', sans-serif;
+            animation: glowPulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes glowPulse {
+            0%, 100% { text-shadow: 0 0 30px rgba(0, 210, 255, 0.7); }
+            50% { text-shadow: 0 0 50px rgba(0, 210, 255, 1); }
+        }
+        
+        .sacred-message {
+            font-size: 1.4rem;
+            color: var(--danger);
+            font-weight: 700;
+            margin-top: 15px;
+            font-family: 'Orbitron', sans-serif;
+            text-shadow: 0 0 15px rgba(255, 46, 99, 0.5);
+        }
+        
+        /* Categories */
+        .categories {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 30px 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .category-pill {
+            position: relative;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, rgba(18, 24, 38, 0.7) 0%, rgba(58, 123, 213, 0.2) 100%);
+            border: 2px solid var(--card-border);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .category-pill::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(58, 123, 213, 0.4), transparent);
+            transition: left 0.5s;
+        }
+        
+        .category-pill:hover::before {
+            left: 100%;
+        }
+        
+        .category-pill:hover {
+            transform: translateY(-3px);
+            border-color: var(--nightwing-glow);
+            box-shadow: 0 10px 30px rgba(58, 123, 213, 0.4);
+        }
+        
+        .category-pill.active {
+            background: linear-gradient(135deg, var(--nightwing-blue) 0%, var(--nightwing-purple) 100%);
+            border-color: var(--nightwing-glow);
+            box-shadow: 0 0 30px rgba(58, 123, 213, 0.6);
+            transform: translateY(-3px);
+        }
+        
+        .category-name {
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Orbitron', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .category-count {
+            display: block;
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-top: 8px;
+            color: var(--nightwing-glow);
+            font-family: 'Orbitron', sans-serif;
+            text-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
+        }
+        
+        /* Cards */
+        .cards-container {
+            position: relative;
+            z-index: 10;
+            max-width: 1600px;
+            margin: 50px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        
+        .memorial-card {
+            position: relative;
+            background: linear-gradient(135deg, rgba(18, 24, 38, 0.8) 0%, rgba(58, 123, 213, 0.1) 100%);
+            border: 2px solid var(--card-border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 0.6s ease-out backwards;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .memorial-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--nightwing-glow);
+            box-shadow: 0 20px 60px rgba(58, 123, 213, 0.5);
+        }
+        
+        .card-image-container {
+            position: relative;
+            width: 100%;
+            height: 320px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #121826 0%, #0a0a14 100%);
+        }
+        
+        .card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .memorial-card:hover .card-image {
+            transform: scale(1.15) rotate(2deg);
+        }
+        
+        .card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, transparent 0%, rgba(10, 10, 20, 0.9) 100%);
+            pointer-events: none;
+        }
+        
+        .card-content {
+            padding: 25px;
+        }
+        
+        .card-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--nightwing-glow);
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
+            font-family: 'Orbitron', sans-serif;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .card-name::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--nightwing-blue), var(--nightwing-glow));
+            border-radius: 2px;
+        }
+        
+        .card-info {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1rem;
+        }
+        
+        .info-icon {
+            width: 28px;
+            height: 28px;
+            background: rgba(58, 123, 213, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--nightwing-glow);
+        }
+        
+        .info-label {
+            color: var(--text-dim);
+            font-weight: 600;
+            min-width: 110px;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+        }
+        
+        .info-value {
+            color: var(--text);
+            font-weight: 500;
+            flex: 1;
+        }
+        
+        .card-dreams {
+            margin-top: 15px;
+            padding: 18px;
+            background: rgba(58, 123, 213, 0.15);
+            border-left: 4px solid var(--nightwing-glow);
+            border-radius: 0 10px 10px 0;
+            font-style: italic;
+            color: var(--nightwing-glow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-dreams::before {
+            content: "✨";
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.3rem;
+            opacity: 0.3;
+        }
+        
+        .card-death-date {
+            margin-top: 15px;
+            text-align: center;
+            padding: 12px;
+            background: linear-gradient(135deg, rgba(255, 46, 99, 0.2) 0%, rgba(255, 46, 99, 0.1) 100%);
+            border-radius: 10px;
+            font-weight: 700;
+            color: var(--danger);
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-death-date::before {
+            content: "🕊️";
+            position: absolute;
+            top: 50%;
+            left: 15px;
+            transform: translateY(-50%);
+            font-size: 1.1rem;
+        }
+        
+        /* Loading & Empty States */
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+            font-size: 1.5rem;
+            color: var(--text-dim);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .spinner {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border: 4px solid rgba(58, 123, 213, 0.2);
+            border-top-color: var(--nightwing-glow);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .spinner::after {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            border: 4px solid transparent;
+            border-radius: 50%;
+            animation: spin 1.5s linear infinite reverse;
+            opacity: 0.3;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 100px 20px;
+            color: var(--text-dim);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .empty-state h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: var(--text);
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .empty-state i {
+            font-size: 3.5rem;
+            color: var(--nightwing-glow);
+            margin-bottom: 15px;
+            display: block;
+            text-shadow: 0 0 15px rgba(0, 210, 255, 0.5);
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--primary);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--nightwing-blue) 0%, var(--nightwing-purple) 100%);
+            border-radius: 10px;
+            border: 2px solid var(--primary);
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--nightwing-glow);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .top-content {
+                flex-direction: column;
+                gap: 12px;
+            }
+            
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            .sacred-text {
+                font-size: 1.3rem;
+            }
+            
+            .sacred-years {
+                font-size: 2.8rem;
+            }
+            
+            .categories {
+                gap: 10px;
+                padding: 25px 10px;
+            }
+            
+            .category-pill {
+                padding: 12px 22px;
+            }
+            
+            .category-name {
+                font-size: 0.9rem;
+            }
+            
+            .category-count {
+                font-size: 1.5rem;
+            }
+            
+            .cards-container {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 20px;
+                padding: 15px;
+            }
+            
+            .card-image-container {
+                height: 280px;
+            }
+            
+            .card-name {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cosmic-bg"></div>
+    <div class="particles" id="particles"></div>
+    
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-content">
+            <div class="creator-tag">
+                <i class="fab fa-instagram"></i>
+                <span>Created by @zaynn.arman</span>
+            </div>
+            <div class="action-buttons">
+                <a href="https://example.com/donate" target="_blank" class="action-btn donate">
+                    <i class="fas fa-hand-holding-heart"></i> DONATE
+                </a>
+                <a href="https://example.com/help" target="_blank" class="action-btn help">
+                    <i class="fas fa-hands-helping"></i> HELP
+                </a>
+                <a href="mailto:contact@example.com" target="_blank" class="action-btn contact">
+                    <i class="fas fa-envelope"></i> CONTACT
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <header>
+        <div class="logo-container">
+            <h1 class="logo">Gaza Obsidian Archive</h1>
+        </div>
+        <p class="subtitle">In Memory of Lives Lost • Never Forgotten • Honoring the Innocent</p>
+    </header>
+    
+    <!-- Sacred Counter -->
+    <div class="sacred-counter" id="sacredCounter" onclick="filterCategory('child')">
+        <div class="sacred-text">
+            If you paused to mourn each child lost in Gaza,
+        </div>
+        <div class="sacred-years" id="sacredYears">57.8 YEARS</div>
+        <div class="sacred-message">
+            you would still be grieving when the stars themselves grow cold.
+        </div>
+    </div>
+    
+    <!-- Categories -->
+    <div class="categories" id="categories">
+        <div class="category-pill active" onclick="filterCategory('all')">
+            <span class="category-name"><i class="fas fa-globe-americas"></i> ALL</span>
+            <span class="category-count" id="count-total">0</span>
+        </div>
+        <div class="category-pill" onclick="filterCategory('infant')">
+            <span class="category-name"><i class="fas fa-baby"></i> INFANTS</span>
+            <span class="category-count" id="count-infant">0</span>
+        </div>
+        <div class="category-pill" onclick="filterCategory('child')">
+            <span class="category-name"><i class="fas fa-child"></i> CHILDREN</span>
+            <span class="category-count" id="count-child">0</span>
+        </div>
+        <div class="category-pill" onclick="filterCategory('toddler')">
+            <span class="category-name"><i class="fas fa-walking"></i> TODDLERS</span>
+            <span class="category-count" id="count-toddler">0</span>
+        </div>
+        <div class="category-pill" onclick="filterCategory('teens')">
+            <span class="category-name"><i class="fas fa-user-graduate"></i> TEENS</span>
+            <span class="category-count" id="count-teens">0</span>
+        </div>
+        <div class="category-pill" onclick="filterCategory('adult')">
+            <span class="category-name"><i class="fas fa-user"></i> ADULTS</span>
+            <span class="category-count" id="count-adult">0</span>
+        </div>
+        <div class="category-pill" onclick="filterCategory('elderly')">
+            <span class="category-name"><i class="fas fa-user-clock"></i> ELDERLY</span>
+            <span class="category-count" id="count-elderly">0</span>
+        </div>
+    </div>
+    
+    <!-- Loading State -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <div>Loading memorial data...</div>
+    </div>
+    
+    <!-- Cards Container -->
+    <div class="cards-container" id="cardsContainer"></div>
+    
+    <script>
+    // API Configuration with automatic HTTPS/HTTP detection
+    const DIRECT_API = 'http://34.93.68.75:7000/proxy';
+    
+    // Use CORS proxy when on HTTPS (GitHub Pages)
+    const API_URL = window.location.protocol === 'https:' 
+        ? 'https://corsproxy.io/?' + encodeURIComponent(DIRECT_API)
+        : DIRECT_API;
+    
+    console.log('🌐 Protocol:', window.location.protocol);
+    console.log('🔗 API URL:', API_URL);
+    
+    // Helper function to build API endpoint
+    function getApiEndpoint(path) {
+        if (window.location.protocol === 'https:') {
+            return `https://corsproxy.io/?${encodeURIComponent(DIRECT_API + path)}`;
+        }
+        return DIRECT_API + path;
+    }
+    
+    // Create floating particles
+    function createParticles() {
+        const particlesContainer = document.getElementById('particles');
+        const particleCount = 50;
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDuration = (10 + Math.random() * 20) + 's';
+            particle.style.animationDelay = Math.random() * 5 + 's';
+            particle.style.width = (2 + Math.random() * 3) + 'px';
+            particle.style.height = particle.style.width;
+            particlesContainer.appendChild(particle);
+        }
+    }
+
+    // Fetch counts from VPS API
+    async function fetchCounts() {
+        try {
+            const response = await fetch(getApiEndpoint('/api/counts'), {
+                method: 'GET',
+                mode: 'cors'
+            });
+            
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const counts = await response.json();
+            
+            document.getElementById('count-total').textContent = counts.total || 0;
+            document.getElementById('count-infant').textContent = counts.infant || 0;
+            document.getElementById('count-child').textContent = counts.child || 0;
+            document.getElementById('count-toddler').textContent = counts.toddler || 0;
+            document.getElementById('count-teens').textContent = counts.teens || 0;
+            document.getElementById('count-adult').textContent = counts.adult || 0;
+            document.getElementById('count-elderly').textContent = counts.elderly || 0;
+            
+            const childrenCount = (counts.infant || 0) + (counts.child || 0) + (counts.toddler || 0);
+            const years = (childrenCount / 365).toFixed(1);
+            document.getElementById('sacredYears').textContent = years;
+            
+            console.log('✅ Counts loaded:', counts);
+        } catch (error) {
+            console.error('❌ Error fetching counts:', error);
+            document.getElementById('loading').innerHTML = `
+                <div style="color: var(--danger);">
+                    <h3>⚠️ Connection Error</h3>
+                    <p>Failed to fetch data from API</p>
+                    <p style="font-size: 0.9rem; opacity: 0.7;">${error.message}</p>
+                </div>
+            `;
+        }
+    }
+
+    // Fetch victims from VPS API
+    async function fetchVictims(category = 'all') {
+        try {
+            const path = category === 'all' 
+                ? '/api/victims' 
+                : `/api/victims?category=${encodeURIComponent(category)}`;
+            
+            const response = await fetch(getApiEndpoint(path), {
+                method: 'GET',
+                mode: 'cors'
+            });
+            
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const victims = await response.json();
+            
+            renderCards(victims);
+            document.getElementById('loading').style.display = 'none';
+            
+            console.log(`✅ Loaded ${victims.length} victims for category: ${category}`);
+        } catch (error) {
+            console.error('❌ Error fetching victims:', error);
+            document.getElementById('loading').innerHTML = `
+                <div style="color: var(--danger);">
+                    <h3>Failed to load memorial data</h3>
+                    <p style="font-size: 0.9rem; opacity: 0.7;">${error.message}</p>
+                </div>
+            `;
+        }
+    }
+
+    // Render cards with Cloudinary URLs
+    function renderCards(victims) {
+        const container = document.getElementById('cardsContainer');
+        if (!victims || victims.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <i class="fas fa-dove"></i>
+                    <h2>🕊️ No Lives Recorded Yet</h2>
+                    <p>Use the Telegram bot to add memorials</p>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = victims.map((victim, index) => `
+            <div class="memorial-card" style="animation-delay: ${index * 0.1}s;">
+                <div class="card-image-container">
+                    <img class="card-image" src="${victim.photo_url}" 
+                         alt="${victim.name}"
+                         onerror="this.src='https://images.unsplash.com/photo-1503443207922-dff7d543fd0e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80'">
+                    <div class="card-overlay"></div>
+                </div>
+                <div class="card-content">
+                    <h2 class="card-name">${victim.name}</h2>
+                    <div class="card-info">
+                        <div class="info-row">
+                            <div class="info-icon"><i class="fas fa-birthday-cake"></i></div>
+                            <span class="info-label">AGE:</span>
+                            <span class="info-value">${victim.age} years old</span>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-icon"><i class="fas fa-venus-mars"></i></div>
+                            <span class="info-label">GENDER:</span>
+                            <span class="info-value">${victim.gender}</span>
+                        </div>
+                        <div class="info-row">
+                            <div class="info-icon"><i class="fas fa-briefcase"></i></div>
+                            <span class="info-label">OCCUPATION:</span>
+                            <span class="info-value">${victim.occupation || 'N/A'}</span>
+                        </div>
+                    </div>
+                    ${victim.dreams ? `
+                        <div class="card-dreams">
+                            <strong>DREAMS:</strong> ${victim.dreams}
+                        </div>
+                    ` : ''}
+                    <div class="card-death-date">
+                        ${victim.death_date}
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // Filter categories
+    function filterCategory(category) {
+        currentCategory = category;
+        document.querySelectorAll('.category-pill').forEach(pill => {
+            pill.classList.remove('active');
+        });
+        event.target.closest('.category-pill').classList.add('active');
+        document.getElementById('loading').style.display = 'block';
+        document.getElementById('cardsContainer').innerHTML = '';
+        fetchVictims(category);
+    }
+
+    // Initialize
+    let currentCategory = 'all';
+    
+    // Start the application
+    createParticles();
+    fetchCounts().then(() => {
+        fetchVictims('all');
+    });
+</script>
+</body>
+</html>
